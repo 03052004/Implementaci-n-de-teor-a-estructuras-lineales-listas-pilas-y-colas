@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic; // Necesario para usar la clase Queue (Colas)
+
+// Definición de la clase que representa a una persona
+public class Asistente {
+    public int Id { get; set; }        // Identificador único del asistente
+    public string Nombre { get; set; }  // Nombre del asistente
+}
+
+// Clase que gestiona la lógica de la fila de la atracción
+public class SistemaAtraccion {
+    // Se crea una cola privada de objetos tipo Asistente
+    private Queue<Asistente> fila = new Queue<Asistente>(); 
+    
+    // Constante que define el límite de personas permitidas en la fila
+    private const int MAX_ASIENTOS = 30;
+
+    // Método para agregar personas a la fila
+    public void RegistrarLlegada(Asistente persona) {
+        // Verifica si aún hay espacio comparando el conteo actual con el máximo
+        if (fila.Count < MAX_ASIENTOS) {
+            fila.Enqueue(persona); // Enqueue agrega al final de la fila
+            Console.WriteLine($"{persona.Nombre} ha ingresado a la fila.");
+        } else {
+            // Si la cuenta llegó a 30, no permite más ingresos
+            Console.WriteLine("La fila está llena.");
+        }
+    }
+
+    // Método para listar a todos los que están esperando
+    public void MostrarReporteria() {
+        Console.WriteLine("\n--- Estado de la Fila ---");
+        // Recorre la colección sin eliminar a los asistentes
+        foreach (var p in fila) {
+            Console.WriteLine($"Asistente: {p.Nombre}");
+        }
+    }
+}
+
+// Clase principal que ejecuta el programa
+public class Program {
+    public static void Main() {
+        // Instanciamos el sistema (creamos el objeto DisneyWorld)
+        SistemaAtraccion DisneyWorld = new SistemaAtraccion();
+
+        // Registro de asistentes: Se crean objetos "Asistente" al vuelo y se pasan al método
+        DisneyWorld.RegistrarLlegada(new Asistente { Id = 1, Nombre = "Ana" });
+        DisneyWorld.RegistrarLlegada(new Asistente { Id = 2, Nombre = "Pedro" });
+        DisneyWorld.RegistrarLlegada(new Asistente { Id = 3, Nombre = "Lucía" });
+
+        // Llamada al método para imprimir los nombres en consola
+        DisneyWorld.MostrarReporteria();
+    }
+}
